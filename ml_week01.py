@@ -80,6 +80,29 @@ def describe(temps):
     average = total / count
     return count, average, best
 
+def total_above(nums, limit):
+    total = 0
+    for n in nums:
+        if n>limit:
+            total += n
+    return total
+
+print(total_above([3, 10, 7, 1], 5))  # expect 17
+print(total_above([], 5))             # what do you expect?
+
+
 
 print(describe([31, 27, 29]))
 print(describe([]))
+
+def longest_word(words):
+    if len(words) == 0:
+        return None
+    best = words[0]
+    for word in words:
+        if len(word) > len(best):
+           best = word
+    return best
+print(longest_word(["ml", "data", "code"]))  # expect data
+print(longest_word([]))                      # expect None
+print(longest_word(["python"]))
